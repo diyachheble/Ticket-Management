@@ -1,0 +1,24 @@
+# Logs
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Editor directories and files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+
+# Environment variables
+.env.local
+.env.*.local
+
+# Build
+/node_modules
+/yarn.lock
+/pnpm-lock.yaml

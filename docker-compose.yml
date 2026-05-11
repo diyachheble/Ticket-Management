@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./backend/logs:/app/logs
+      - ./backend/uploads:/app/uploads
+    environment:
+      - DEBUG=False
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - GITHUB_OWNER=${GITHUB_OWNER}
+      - GITHUB_REPO=${GITHUB_REPO}
+      - GITHUB_PROJECT_ID=${GITHUB_PROJECT_ID}
+      - GITHUB_SPRINT_FIELD_ID=${GITHUB_SPRINT_FIELD_ID}
+      - GITHUB_STATUS_FIELD_ID=${GITHUB_STATUS_FIELD_ID}
+      - GITHUB_PRIORITY_FIELD_ID=${GITHUB_PRIORITY_FIELD_ID}
+      - GITHUB_STORY_POINTS_FIELD_ID=${GITHUB_STORY_POINTS_FIELD_ID}
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    command: npm run dev
+
+volumes:
+  logs:
+  uploads:
